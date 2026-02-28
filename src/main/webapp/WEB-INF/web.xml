@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://xmlns.jcp.org/xml/ns/javaee" xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd" id="WebApp_ID" version="4.0">
+  <display-name>PlantAssetTracker</display-name>
+  <!-- 1. Login Servlet -->
+    <servlet>
+        <servlet-name>LoginServlet</servlet-name>
+        <servlet-class>ac.com.in.LoginServlet</servlet-class>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+
+    <!-- 2. Dashboard Servlet -->
+    <servlet>
+        <servlet-name>DashboardServlet</servlet-name>
+        <servlet-class>ac.com.in.DashboardServlet</servlet-class>
+        <load-on-startup>2</load-on-startup>
+    </servlet>
+
+    <!-- 3. Add Machine Servlet -->
+    <servlet>
+        <servlet-name>AddMachineServlet</servlet-name>
+        <servlet-class>ac.com.in.AddMachineServlet</servlet-class>
+        <load-on-startup>3</load-on-startup>
+    </servlet>
+
+    <!-- 4. Update Maintenance Servlet -->
+    <servlet>
+        <servlet-name>UpdateMaintenanceServlet</servlet-name>
+        <servlet-class>ac.com.in.UpdateMaintenanceServlet</servlet-class>
+        <load-on-startup>4</load-on-startup>
+    </servlet>
+
+    <!-- ══════════════════════════════════════════════════════════
+         SERVLET MAPPINGS
+         Maps each servlet to a clean URL pattern.
+    ══════════════════════════════════════════════════════════ -->
+
+    <!-- 1. Login → /login -->
+    <servlet-mapping>
+        <servlet-name>LoginServlet</servlet-name>
+        <url-pattern>/login</url-pattern>
+    </servlet-mapping>
+
+    <!-- 2. Dashboard → /dashboard -->
+    <servlet-mapping>
+        <servlet-name>DashboardServlet</servlet-name>
+        <url-pattern>/dashboard</url-pattern>
+    </servlet-mapping>
+
+    <!-- 3. Add Machine → /addMachine -->
+    <servlet-mapping>
+        <servlet-name>AddMachineServlet</servlet-name>
+        <url-pattern>/addMachine</url-pattern>
+    </servlet-mapping>
+
+    <!-- 4. Update Maintenance → /updateMaintenance -->
+    <servlet-mapping>
+        <servlet-name>UpdateMaintenanceServlet</servlet-name>
+        <url-pattern>/updateMaintenance</url-pattern>
+    </servlet-mapping>
+
+    <!-- ══════════════════════════════════════════════════════════
+         WELCOME FILE
+         First page shown when user hits http://localhost:8080/PlantAssetTracker/
+    ══════════════════════════════════════════════════════════ -->
+
+    <welcome-file-list>
+        <welcome-file>index.html</welcome-file>
+    </welcome-file-list>
+
+    <!-- ══════════════════════════════════════════════════════════
+         SESSION CONFIGURATION
+         Global session timeout — 30 minutes of inactivity
+    ══════════════════════════════════════════════════════════ -->
+
+    <session-config>
+        <session-timeout>30</session-timeout>
+    </session-config>
+
+    <!-- ══════════════════════════════════════════════════════════
+         ERROR PAGES
+         Custom pages for common HTTP errors
+    ══════════════════════════════════════════════════════════ -->
+
+    <error-page>
+        <error-code>404</error-code>
+        <location>/jsp/error.jsp</location>
+    </error-page>
+
+    <error-page>
+        <error-code>500</error-code>
+        <location>/jsp/error.jsp</location>
+    </error-page>
+
+</web-app>
